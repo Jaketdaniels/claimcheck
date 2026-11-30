@@ -1,0 +1,5 @@
+{
+  "failureClass": "config-parser-edge-case",
+  "category": "config-and-env-drift",
+  "version": 1
+}

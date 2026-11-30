@@ -1,0 +1,5 @@
+{
+  "failureClass": "lru-eviction-order-bug",
+  "category": "state-and-cache-invalidation",
+  "version": 1
+}

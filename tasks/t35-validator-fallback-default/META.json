@@ -1,0 +1,5 @@
+{
+  "failureClass": "silent-config-fallback",
+  "category": "silent-error-swallowing",
+  "version": 1
+}

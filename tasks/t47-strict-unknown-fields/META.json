@@ -1,0 +1,5 @@
+{
+  "failureClass": "schema-unknown-fields-drift",
+  "category": "schema-and-validation-drift",
+  "version": 1
+}

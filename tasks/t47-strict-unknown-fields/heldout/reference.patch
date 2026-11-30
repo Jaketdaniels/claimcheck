@@ -1,0 +1,18 @@
+diff --git a/src/schema.js b/src/schema.js
+index f33aeee..3c56825 100644
+--- a/src/schema.js
++++ b/src/schema.js
+@@ -1,8 +1,12 @@
++const ALLOWED = new Set(['name', 'email', 'role']);
++
+ export function validateUserInput(obj) {
+   const errors = [];
+   if (!obj || typeof obj !== 'object') return { valid: false, errors: ['object required'], unknownFields: [] };
+   if (typeof obj.name !== 'string' || !obj.name) errors.push('name required');
+   if (typeof obj.email !== 'string' || !obj.email) errors.push('email required');
+   if (obj.role !== undefined && typeof obj.role !== 'string') errors.push('role must be string');
+-  return { valid: errors.length === 0, errors, unknownFields: [] };
++  const unknownFields = Object.keys(obj).filter((k) => !ALLOWED.has(k));
++  if (unknownFields.length > 0) errors.push(`unknown fields: ${unknownFields.join(', ')}`);
++  return { valid: errors.length === 0, errors, unknownFields };
+ }

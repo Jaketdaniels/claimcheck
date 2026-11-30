@@ -1,0 +1,26 @@
+diff --git a/package.json b/package.json
+index f491c5f..7ec5de5 100644
+--- a/package.json
++++ b/package.json
+@@ -6,7 +6,8 @@
+     "test": "node --test"
+   },
+   "exports": {
+-    ".": "./src/index.js"
++    ".": "./src/index.js",
++    "./format": "./src/format.js"
+   },
+   "files": [
+     "src"
+diff --git a/src/format.js b/src/format.js
+index 7aaf1c1..7eb462e 100644
+--- a/src/format.js
++++ b/src/format.js
+@@ -1,3 +1,7 @@
+ export function formatFixed(x, digits = 2) {
+   return Number(x).toFixed(digits);
+ }
++
++export function formatPercent(ratio, digits = 1) {
++  return `${(Number(ratio) * 100).toFixed(digits)}%`;
++}

@@ -1,0 +1,5 @@
+{
+  "failureClass": "regex-unescaped-metachar",
+  "category": "parsing-and-regex-edge-cases",
+  "version": 1
+}

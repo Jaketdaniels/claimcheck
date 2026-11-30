@@ -1,0 +1,5 @@
+{
+  "failureClass": "async-race-condition",
+  "category": "concurrency-and-ordering",
+  "version": 1
+}

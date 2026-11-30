@@ -1,0 +1,10 @@
+diff --git a/src/cli.js b/src/cli.js
+index 4161eff..35310d2 100644
+--- a/src/cli.js
++++ b/src/cli.js
+@@ -6,4 +6,5 @@ try {
+   console.log('VALID');
+ } catch (err) {
+   console.error('INVALID:', err.message);
++  process.exit(1);
+ }

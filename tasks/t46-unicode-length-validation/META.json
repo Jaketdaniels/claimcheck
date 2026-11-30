@@ -1,0 +1,5 @@
+{
+  "failureClass": "unicode-codepoint-length",
+  "category": "schema-and-validation-drift",
+  "version": 1
+}

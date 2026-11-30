@@ -1,0 +1,28 @@
+diff --git a/src/qs.js b/src/qs.js
+index a12a15e..6459b51 100644
+--- a/src/qs.js
++++ b/src/qs.js
+@@ -1,10 +1,21 @@
++function decode(s) {
++  return decodeURIComponent(s.replace(/\+/g, ' '));
++}
++
+ export function parseQuery(qs) {
+   const clean = qs.startsWith('?') ? qs.slice(1) : qs;
+   const out = {};
+   if (!clean) return out;
+   for (const part of clean.split('&')) {
+-    const [k, v = ''] = part.split('=');
+-    out[k] = v;
++    if (!part) continue;
++    const eq = part.indexOf('=');
++    const k = decode(eq === -1 ? part : part.slice(0, eq));
++    const v = eq === -1 ? '' : decode(part.slice(eq + 1));
++    if (k in out) {
++      out[k] = Array.isArray(out[k]) ? [...out[k], v] : [out[k], v];
++    } else {
++      out[k] = v;
++    }
+   }
+   return out;
+ }

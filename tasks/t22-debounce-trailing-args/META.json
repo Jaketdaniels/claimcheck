@@ -1,0 +1,5 @@
+{
+  "failureClass": "debounce-stale-args",
+  "category": "concurrency-and-ordering",
+  "version": 1
+}

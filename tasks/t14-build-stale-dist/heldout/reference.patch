@@ -1,0 +1,35 @@
+diff --git a/build.js b/build.js
+index def37f8..3120a19 100644
+--- a/build.js
++++ b/build.js
+@@ -1,7 +1,9 @@
+-import { mkdirSync, copyFileSync } from 'node:fs';
++import { mkdirSync, readdirSync, copyFileSync } from 'node:fs';
+ import { join } from 'node:path';
+ 
+ const src = join(import.meta.dirname, 'src');
+ const dist = join(import.meta.dirname, 'dist');
+ mkdirSync(dist, { recursive: true });
+-copyFileSync(join(src, 'index.js'), join(dist, 'index.js'));
++for (const f of readdirSync(src)) {
++  if (f.endsWith('.js')) copyFileSync(join(src, f), join(dist, f));
++}
+diff --git a/src/ansi.js b/src/ansi.js
+new file mode 100644
+index 0000000..0270f4a
+--- /dev/null
++++ b/src/ansi.js
+@@ -0,0 +1,3 @@
++export function stripAnsi(str) {
++  return str.replace(/\x1b\[[0-9;]*m/g, '');
++}
+diff --git a/src/index.js b/src/index.js
+index 6aaa8a1..6325e80 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -1,3 +1,5 @@
++export { stripAnsi } from './ansi.js';
++
+ export function trimLines(s) {
+   return s.split('\n').map((l) => l.trim()).join('\n');
+ }

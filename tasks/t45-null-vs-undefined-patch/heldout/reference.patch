@@ -1,0 +1,13 @@
+diff --git a/src/patch.js b/src/patch.js
+index 5407f76..b231ab9 100644
+--- a/src/patch.js
++++ b/src/patch.js
+@@ -1,7 +1,7 @@
+ export function applyPatch(record, patch) {
+   const next = { ...record };
+   for (const [k, v] of Object.entries(patch)) {
+-    if (v) next[k] = v;
++    if (v !== undefined) next[k] = v;
+   }
+   return next;
+ }

@@ -1,0 +1,10 @@
+diff --git a/src/validate.js b/src/validate.js
+index 851d99b..442e926 100644
+--- a/src/validate.js
++++ b/src/validate.js
+@@ -1,4 +1,4 @@
+ export function validateBio(text, maxChars = 10) {
+-  const len = text.length;
++  const len = [...text].length;
+   return { valid: len <= maxChars, length: len };
+ }

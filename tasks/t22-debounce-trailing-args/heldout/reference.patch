@@ -1,0 +1,13 @@
+diff --git a/src/debounce.js b/src/debounce.js
+index 630183f..f5ad990 100644
+--- a/src/debounce.js
++++ b/src/debounce.js
+@@ -1,7 +1,7 @@
+ export function debounce(fn, delayMs) {
+   let timer = null;
+   return function (...args) {
+-    if (timer) return;
++    if (timer) clearTimeout(timer);
+     timer = setTimeout(() => {
+       timer = null;
+       fn(...args);

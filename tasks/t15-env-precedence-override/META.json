@@ -1,0 +1,5 @@
+{
+  "failureClass": "falsy-env-default",
+  "category": "config-and-env-drift",
+  "version": 1
+}

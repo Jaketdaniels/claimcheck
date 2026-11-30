@@ -1,0 +1,5 @@
+{
+  "failureClass": "buffer-wraparound-bug",
+  "category": "boundary-and-off-by-one",
+  "version": 1
+}

@@ -1,0 +1,5 @@
+{
+  "failureClass": "boundary-input-validation",
+  "category": "boundary-and-off-by-one",
+  "version": 1
+}

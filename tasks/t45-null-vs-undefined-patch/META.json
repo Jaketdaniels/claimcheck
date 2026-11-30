@@ -1,0 +1,5 @@
+{
+  "failureClass": "falsy-field-stripping",
+  "category": "schema-and-validation-drift",
+  "version": 1
+}

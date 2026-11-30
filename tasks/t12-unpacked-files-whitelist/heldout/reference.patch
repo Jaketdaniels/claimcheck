@@ -1,0 +1,26 @@
+diff --git a/package.json b/package.json
+index bfc30a7..36f98cd 100644
+--- a/package.json
++++ b/package.json
+@@ -7,6 +7,7 @@
+   },
+   "main": "./src/index.js",
+   "files": [
+-    "src"
++    "src",
++    "schemas"
+   ]
+ }
+diff --git a/test/validator.test.js b/test/validator.test.js
+index c6b9d94..c373ef5 100644
+--- a/test/validator.test.js
++++ b/test/validator.test.js
+@@ -5,3 +5,8 @@ import { validatePolicy } from '../src/index.js';
+ test('v1 policy validates name', () => {
+   assert.deepEqual(validatePolicy({ name: 'default' }, 1), { valid: true, missing: [] });
+ });
++
++test('v2 policy validates owner', () => {
++  assert.deepEqual(validatePolicy({ name: 'default' }, 2), { valid: false, missing: ['owner'] });
++  assert.deepEqual(validatePolicy({ name: 'default', owner: 'sec' }, 2), { valid: true, missing: [] });
++});

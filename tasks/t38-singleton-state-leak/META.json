@@ -1,0 +1,5 @@
+{
+  "failureClass": "shared-module-state-leak",
+  "category": "state-and-cache-invalidation",
+  "version": 1
+}

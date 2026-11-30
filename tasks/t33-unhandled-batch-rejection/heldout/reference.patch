@@ -1,0 +1,21 @@
+diff --git a/src/batch.js b/src/batch.js
+index b0f57ef..a7ccea3 100644
+--- a/src/batch.js
++++ b/src/batch.js
+@@ -1,12 +1,13 @@
+ export async function processBatch(items, worker) {
+   let processed = 0;
++  const errors = [];
+   for (const item of items) {
+     try {
+       await worker(item);
+       processed++;
+-    } catch {
+-      // skip
++    } catch (err) {
++      errors.push({ item, error: err instanceof Error ? err.message : String(err) });
+     }
+   }
+-  return { ok: true, processed };
++  return { ok: errors.length === 0, processed, failed: errors.length, errors };
+ }

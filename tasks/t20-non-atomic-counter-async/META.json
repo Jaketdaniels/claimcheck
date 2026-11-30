@@ -1,0 +1,5 @@
+{
+  "failureClass": "concurrency-limit-breach",
+  "category": "concurrency-and-ordering",
+  "version": 1
+}

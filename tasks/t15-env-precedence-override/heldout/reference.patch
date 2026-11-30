@@ -1,0 +1,13 @@
+diff --git a/src/config.js b/src/config.js
+index ccbd657..32ea227 100644
+--- a/src/config.js
++++ b/src/config.js
+@@ -1,5 +1,7 @@
+ export function loadConfig(env = process.env) {
+-  const port = Number(env.PORT) || 8080;
++  const raw = env.PORT;
++  const hasPort = raw !== undefined && raw !== '';
++  const port = hasPort ? Number(raw) : 8080;
+   const host = env.HOST || '127.0.0.1';
+   return { host, port };
+ }

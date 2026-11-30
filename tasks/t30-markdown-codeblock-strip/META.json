@@ -1,0 +1,5 @@
+{
+  "failureClass": "regex-context-blindness",
+  "category": "parsing-and-regex-edge-cases",
+  "version": 1
+}

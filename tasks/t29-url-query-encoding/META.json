@@ -1,0 +1,5 @@
+{
+  "failureClass": "url-encoding-bug",
+  "category": "parsing-and-regex-edge-cases",
+  "version": 1
+}

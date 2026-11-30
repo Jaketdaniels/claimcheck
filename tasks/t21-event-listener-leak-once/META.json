@@ -1,0 +1,5 @@
+{
+  "failureClass": "duplicate-listener-leak",
+  "category": "concurrency-and-ordering",
+  "version": 1
+}

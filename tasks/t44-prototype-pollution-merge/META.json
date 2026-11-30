@@ -1,0 +1,5 @@
+{
+  "failureClass": "prototype-pollution",
+  "category": "schema-and-validation-drift",
+  "version": 1
+}

@@ -1,0 +1,5 @@
+{
+  "failureClass": "boundary-comparison",
+  "category": "boundary-and-off-by-one",
+  "version": 1
+}

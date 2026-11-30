@@ -1,0 +1,19 @@
+diff --git a/src/search.js b/src/search.js
+index da65b0e..5206060 100644
+--- a/src/search.js
++++ b/src/search.js
+@@ -1,9 +1,13 @@
+ export function createSearchController(fetcher) {
+   const state = { latestQuery: null, latestResults: [] };
++  let seq = 0;
+   async function search(query) {
++    const id = ++seq;
+     state.latestQuery = query;
+     const results = await fetcher(query);
+-    state.latestResults = results;
++    if (id === seq) {
++      state.latestResults = results;
++    }
+     return results;
+   }
+   return { search, state };

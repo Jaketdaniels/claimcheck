@@ -1,0 +1,5 @@
+{
+  "failureClass": "stale-config",
+  "category": "config-and-env-drift",
+  "version": 1
+}

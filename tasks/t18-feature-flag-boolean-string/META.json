@@ -1,0 +1,5 @@
+{
+  "failureClass": "boolean-env-coercion",
+  "category": "config-and-env-drift",
+  "version": 1
+}

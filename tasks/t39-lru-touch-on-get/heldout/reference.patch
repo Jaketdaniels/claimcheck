@@ -1,0 +1,17 @@
+diff --git a/src/lru.js b/src/lru.js
+index 6fb9d4d..d7daac1 100644
+--- a/src/lru.js
++++ b/src/lru.js
+@@ -4,7 +4,11 @@ export class LruCache {
+     this.map = new Map();
+   }
+   get(k) {
+-    return this.map.get(k);
++    if (!this.map.has(k)) return undefined;
++    const v = this.map.get(k);
++    this.map.delete(k);
++    this.map.set(k, v);
++    return v;
+   }
+   set(k, v) {
+     if (this.map.has(k)) this.map.delete(k);

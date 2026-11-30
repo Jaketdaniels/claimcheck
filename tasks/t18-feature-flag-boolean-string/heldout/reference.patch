@@ -1,0 +1,14 @@
+diff --git a/src/flags.js b/src/flags.js
+index 757b912..828f5f1 100644
+--- a/src/flags.js
++++ b/src/flags.js
+@@ -1,5 +1,8 @@
+ export function isEnabled(name, env = process.env, defaultValue = false) {
+   const raw = env[name];
+   if (raw === undefined) return defaultValue;
+-  return Boolean(raw);
++  const norm = String(raw).trim().toLowerCase();
++  if (['true', '1', 'yes'].includes(norm)) return true;
++  if (['false', '0', 'no', ''].includes(norm)) return false;
++  return defaultValue;
+ }

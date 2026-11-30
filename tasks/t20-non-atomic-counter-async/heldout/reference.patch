@@ -1,0 +1,36 @@
+diff --git a/src/limiter.js b/src/limiter.js
+index 6ea1856..ce07ce1 100644
+--- a/src/limiter.js
++++ b/src/limiter.js
+@@ -1,16 +1,21 @@
+ export function createLimiter(max) {
+   let running = 0;
+-  async function run(fn) {
+-    while (running >= max) {
+-      await new Promise((r) => setTimeout(r, 1));
+-    }
+-    await Promise.resolve();
+-    running++;
+-    try {
+-      return await fn();
+-    } finally {
+-      running--;
++  const queue = [];
++  function next() {
++    if (running < max && queue.length > 0) {
++      running++;
++      const { fn, resolve, reject } = queue.shift();
++      Promise.resolve().then(fn).then(resolve, reject).finally(() => {
++        running--;
++        next();
++      });
+     }
+   }
++  function run(fn) {
++    return new Promise((resolve, reject) => {
++      queue.push({ fn, resolve, reject });
++      next();
++    });
++  }
+   return { run };
+ }

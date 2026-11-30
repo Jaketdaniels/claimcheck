@@ -1,0 +1,29 @@
+diff --git a/src/copy.js b/src/copy.js
+index dbe14f6..6cfaa41 100644
+--- a/src/copy.js
++++ b/src/copy.js
+@@ -1,17 +1,12 @@
+ import { createReadStream, createWriteStream } from 'node:fs';
+ import { Transform } from 'node:stream';
++import { pipeline } from 'node:stream/promises';
+ 
+-export function copyUppercase(srcPath, destPath) {
+-  return new Promise((resolve) => {
+-    const rs = createReadStream(srcPath);
+-    const ws = createWriteStream(destPath);
+-    const upper = new Transform({
+-      transform(chunk, _enc, cb) {
+-        cb(null, chunk.toString().toUpperCase());
+-      },
+-    });
+-    rs.on('error', () => resolve());
+-    ws.on('finish', resolve);
+-    rs.pipe(upper).pipe(ws);
++export async function copyUppercase(srcPath, destPath) {
++  const upper = new Transform({
++    transform(chunk, _enc, cb) {
++      cb(null, chunk.toString().toUpperCase());
++    },
+   });
++  await pipeline(createReadStream(srcPath), upper, createWriteStream(destPath));
+ }

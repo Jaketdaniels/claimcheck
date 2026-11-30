@@ -1,0 +1,5 @@
+{
+  "failureClass": "cache-aliasing-mutation",
+  "category": "state-and-cache-invalidation",
+  "version": 1
+}

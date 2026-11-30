@@ -1,0 +1,15 @@
+diff --git a/src/cache.js b/src/cache.js
+index e8bda39..ff78228 100644
+--- a/src/cache.js
++++ b/src/cache.js
+@@ -2,8 +2,8 @@ export function createProfileCache(loader) {
+   const cache = new Map();
+   return {
+     getProfile(id) {
+-      if (!cache.has(id)) cache.set(id, loader(id));
+-      return cache.get(id);
++      if (!cache.has(id)) cache.set(id, structuredClone(loader(id)));
++      return structuredClone(cache.get(id));
+     },
+   };
+ }

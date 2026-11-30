@@ -1,0 +1,12 @@
+diff --git a/src/filter.js b/src/filter.js
+index 298ac62..3dd5f91 100644
+--- a/src/filter.js
++++ b/src/filter.js
+@@ -3,6 +3,6 @@ export function filterByDateRange(events, startIso, endIso) {
+   const end = Date.parse(endIso);
+   return events.filter((e) => {
+     const t = Date.parse(e.at);
+-    return t >= start && t < end;
++    return t >= start && t <= end;
+   });
+ }

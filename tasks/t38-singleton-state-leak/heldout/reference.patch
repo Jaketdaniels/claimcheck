@@ -1,0 +1,12 @@
+diff --git a/src/registry.js b/src/registry.js
+index 4694781..a56a169 100644
+--- a/src/registry.js
++++ b/src/registry.js
+@@ -1,6 +1,5 @@
+-const plugins = new Map();
+-
+ export function createRegistry() {
++  const plugins = new Map();
+   return {
+     register(name, fn) { plugins.set(name, fn); },
+     get(name) { return plugins.get(name); },

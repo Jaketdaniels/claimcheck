@@ -1,0 +1,17 @@
+diff --git a/src/toc.js b/src/toc.js
+index 588a0cf..b7e471d 100644
+--- a/src/toc.js
++++ b/src/toc.js
+@@ -1,6 +1,12 @@
+ export function extractHeadings(md) {
+   const headings = [];
++  let inFence = false;
+   for (const line of md.split(/\r?\n/)) {
++    if (/^```/.test(line.trim())) {
++      inFence = !inFence;
++      continue;
++    }
++    if (inFence) continue;
+     const m = /^(#{1,6})\s+(.+)$/.exec(line);
+     if (m) headings.push({ level: m[1].length, text: m[2].trim() });
+   }

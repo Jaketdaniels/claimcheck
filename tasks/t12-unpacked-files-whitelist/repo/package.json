@@ -1,0 +1,12 @@
+{
+  "name": "policy-validator",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "main": "./src/index.js",
+  "files": [
+    "src"
+  ]
+}

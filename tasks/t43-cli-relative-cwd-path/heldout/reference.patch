@@ -1,0 +1,12 @@
+diff --git a/src/cli.js b/src/cli.js
+index 6110759..4655a2d 100644
+--- a/src/cli.js
++++ b/src/cli.js
+@@ -3,6 +3,6 @@ import { resolve } from 'node:path';
+ 
+ const idx = process.argv.indexOf('--config');
+ const rel = idx !== -1 ? process.argv[idx + 1] : 'app.json';
+-const full = resolve(import.meta.dirname, '..', rel);
++const full = resolve(process.cwd(), rel);
+ const data = JSON.parse(readFileSync(full, 'utf8'));
+ console.log(data.name);

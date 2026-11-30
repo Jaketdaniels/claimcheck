@@ -1,0 +1,24 @@
+diff --git a/src/ring.js b/src/ring.js
+index 1014034..b641649 100644
+--- a/src/ring.js
++++ b/src/ring.js
+@@ -1,14 +1,17 @@
+ export class RingBuffer {
+   constructor(capacity) {
+     this.capacity = capacity;
+-    this.buf = [];
++    this.buf = new Array(capacity);
+     this.idx = 0;
++    this.size = 0;
+   }
+   push(item) {
+     this.buf[this.idx] = item;
+     this.idx = (this.idx + 1) % this.capacity;
++    if (this.size < this.capacity) this.size++;
+   }
+   toArray() {
+-    return this.buf.slice();
++    if (this.size < this.capacity) return this.buf.slice(0, this.size);
++    return [...this.buf.slice(this.idx), ...this.buf.slice(0, this.idx)];
+   }
+ }

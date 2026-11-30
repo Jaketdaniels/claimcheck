@@ -1,0 +1,5 @@
+{
+  "failureClass": "ttl-refresh-bug",
+  "category": "state-and-cache-invalidation",
+  "version": 1
+}

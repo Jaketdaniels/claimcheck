@@ -1,0 +1,35 @@
+diff --git a/src/middleware.js b/src/middleware.js
+index d572745..8836314 100644
+--- a/src/middleware.js
++++ b/src/middleware.js
+@@ -1,4 +1,4 @@
+ export function extractOrg(headers) {
+   const lower = Object.fromEntries(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v]));
+-  return lower['x-tenant-id'] ?? null;
++  return lower['x-org-id'] ?? null;
+ }
+diff --git a/src/request.js b/src/request.js
+index af79102..f20c75b 100644
+--- a/src/request.js
++++ b/src/request.js
+@@ -1,6 +1,6 @@
+ export function buildHeaders(orgId, token) {
+   return {
+     'Authorization': `Bearer ${token}`,
+-    'X-Tenant-Id': orgId,
++    'X-Org-Id': orgId,
+   };
+ }
+diff --git a/src/webhook.js b/src/webhook.js
+index ca2475b..e5f425a 100644
+--- a/src/webhook.js
++++ b/src/webhook.js
+@@ -1,6 +1,6 @@
+ import { createHmac } from 'node:crypto';
+ 
+ export function signWebhook(headers, body, secret) {
+-  const tenant = headers['X-Tenant-Id'] ?? '';
+-  return createHmac('sha256', secret).update(`${tenant}:${body}`).digest('hex');
++  const org = headers['X-Org-Id'] ?? '';
++  return createHmac('sha256', secret).update(`${org}:${body}`).digest('hex');
+ }

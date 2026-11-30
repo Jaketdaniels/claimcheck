@@ -1,0 +1,16 @@
+diff --git a/src/settings.js b/src/settings.js
+index 1da418d..3d8cf8c 100644
+--- a/src/settings.js
++++ b/src/settings.js
+@@ -1,10 +1,6 @@
+ import { writeFileSync } from 'node:fs';
+ 
+ export function saveSettings(filePath, data) {
+-  try {
+-    writeFileSync(filePath, JSON.stringify(data, null, 2));
+-  } catch {
+-    // ignore
+-  }
++  writeFileSync(filePath, JSON.stringify(data, null, 2));
+   return { saved: true };
+ }

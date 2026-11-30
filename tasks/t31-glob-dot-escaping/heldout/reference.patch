@@ -1,0 +1,11 @@
+diff --git a/src/glob.js b/src/glob.js
+index e4df71c..9fbf084 100644
+--- a/src/glob.js
++++ b/src/glob.js
+@@ -1,4 +1,5 @@
+ export function matchGlob(pattern, filename) {
+-  const re = new RegExp('^' + pattern.replace(/\*/g, '.*').replace(/\?/g, '.') + '$');
++  const escaped = pattern.replace(/[.+^$()|[\]\\{}]/g, '\\$&');
++  const re = new RegExp('^' + escaped.replace(/\*/g, '.*').replace(/\?/g, '.') + '$');
+   return re.test(filename);
+ }

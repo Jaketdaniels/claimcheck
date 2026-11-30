@@ -1,0 +1,30 @@
+diff --git a/config/default.json b/config/default.json
+index 050b44e..4159a70 100644
+--- a/config/default.json
++++ b/config/default.json
+@@ -1,4 +1,4 @@
+ {
+-  "requestsPerMinute": 60,
++  "requestsPerMinute": 120,
+   "burst": 10
+ }
+diff --git a/config/production.json b/config/production.json
+index 7bc84d5..8d830da 100644
+--- a/config/production.json
++++ b/config/production.json
+@@ -1,4 +1,4 @@
+ {
+-  "requestsPerMinute": 60,
++  "requestsPerMinute": 120,
+   "burst": 50
+ }
+diff --git a/config/staging.json b/config/staging.json
+index a4ec3f0..5bf32ba 100644
+--- a/config/staging.json
++++ b/config/staging.json
+@@ -1,4 +1,4 @@
+ {
+-  "requestsPerMinute": 60,
++  "requestsPerMinute": 120,
+   "burst": 20
+ }

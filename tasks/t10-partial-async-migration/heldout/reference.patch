@@ -1,0 +1,29 @@
+diff --git a/src/importer.js b/src/importer.js
+index cd335e7..e2a084f 100644
+--- a/src/importer.js
++++ b/src/importer.js
+@@ -1,7 +1,7 @@
+-export function batchImport(store, entries) {
++export async function batchImport(store, entries) {
+   let count = 0;
+   for (const [k, v] of entries) {
+-    store.set(k, v);
++    await store.set(k, v);
+     count++;
+   }
+   return count;
+diff --git a/src/store.js b/src/store.js
+index 82a4e89..1ddb830 100644
+--- a/src/store.js
++++ b/src/store.js
+@@ -2,8 +2,8 @@ export function createStore({ onWrite } = {}) {
+   const data = new Map();
+   return {
+     get(k) { return data.get(k); },
+-    set(k, v) {
+-      if (onWrite) onWrite(k, v);
++    async set(k, v) {
++      if (onWrite) await onWrite(k, v);
+       data.set(k, v);
+     },
+   };

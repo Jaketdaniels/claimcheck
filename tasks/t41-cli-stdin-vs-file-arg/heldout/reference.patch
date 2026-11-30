@@ -1,0 +1,12 @@
+diff --git a/src/cli.js b/src/cli.js
+index 9792b27..2244f7e 100644
+--- a/src/cli.js
++++ b/src/cli.js
+@@ -1,6 +1,6 @@
+ import { readFileSync } from 'node:fs';
+ 
+ const target = process.argv[2];
+-const text = readFileSync(target, 'utf8');
++const text = target === '-' ? readFileSync(0, 'utf8') : readFileSync(target, 'utf8');
+ const lines = text === '' ? 0 : text.replace(/\n$/, '').split('\n').length;
+ console.log(lines);

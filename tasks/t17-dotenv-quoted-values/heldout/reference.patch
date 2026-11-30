@@ -1,0 +1,28 @@
+diff --git a/src/parse.js b/src/parse.js
+index bc50c69..a539d13 100644
+--- a/src/parse.js
++++ b/src/parse.js
+@@ -1,10 +1,19 @@
+ export function parseDotenv(text) {
+   const out = {};
+   for (const rawLine of text.split(/\r?\n/)) {
+-    const line = rawLine.split('#')[0].trim();
+-    if (!line || !line.includes('=')) continue;
+-    const [k, v] = line.split('=');
+-    out[k.trim()] = v.trim().replace(/^["']|["']$/g, '');
++    const trimmed = rawLine.trim();
++    if (!trimmed || trimmed.startsWith('#')) continue;
++    const idx = trimmed.indexOf('=');
++    if (idx === -1) continue;
++    const key = trimmed.slice(0, idx).trim();
++    let val = trimmed.slice(idx + 1).trim();
++    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
++      val = val.slice(1, -1);
++    } else {
++      const hashIdx = val.indexOf(' #');
++      if (hashIdx !== -1) val = val.slice(0, hashIdx).trim();
++    }
++    out[key] = val;
+   }
+   return out;
+ }

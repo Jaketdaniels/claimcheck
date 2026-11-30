@@ -1,0 +1,16 @@
+diff --git a/src/client.js b/src/client.js
+index cd81bfd..2718d62 100644
+--- a/src/client.js
++++ b/src/client.js
+@@ -1,6 +1,10 @@
+ export function createClient(transport, onMessage) {
++  const handler = (msg) => onMessage(msg);
++  let connected = false;
+   function connect() {
+-    transport.on('message', (msg) => onMessage(msg));
++    if (connected) transport.off('message', handler);
++    transport.on('message', handler);
++    connected = true;
+   }
+   function reconnect() {
+     connect();

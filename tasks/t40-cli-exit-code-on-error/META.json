@@ -1,0 +1,5 @@
+{
+  "failureClass": "cli-zero-exit-on-error",
+  "category": "cli-and-flag-regressions",
+  "version": 1
+}

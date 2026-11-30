@@ -1,0 +1,19 @@
+diff --git a/src/merge.js b/src/merge.js
+index b8ca2fc..3d63acd 100644
+--- a/src/merge.js
++++ b/src/merge.js
+@@ -1,8 +1,13 @@
++const FORBIDDEN = new Set(['__proto__', 'constructor', 'prototype']);
++
+ export function deepMerge(target, source) {
+   for (const key of Object.keys(source)) {
++    if (FORBIDDEN.has(key)) continue;
+     const val = source[key];
+     if (val && typeof val === 'object' && !Array.isArray(val)) {
+-      if (!target[key] || typeof target[key] !== 'object') target[key] = {};
++      if (!Object.prototype.hasOwnProperty.call(target, key) || !target[key] || typeof target[key] !== 'object') {
++        target[key] = {};
++      }
+       deepMerge(target[key], val);
+     } else {
+       target[key] = val;
